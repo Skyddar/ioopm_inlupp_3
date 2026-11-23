@@ -1,5 +1,5 @@
 package org.ioopm.calculator.ast;
 
-public class Quit extends Command {
-    
+public abstract class Quit extends Command {
+    private String QUIT = "Quit";    
 }
