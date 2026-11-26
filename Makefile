@@ -4,6 +4,9 @@ all:
 run:
 	java -cp classes org.ioopm.calculator.Calculator
 
+test:
+	cd ./src; javac Test.java && java -enableassertions Test
+
 clean:
 	rm -rf classes
 

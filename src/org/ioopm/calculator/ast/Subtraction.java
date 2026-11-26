@@ -9,6 +9,7 @@ public class Subtraction extends Binary {
         super(lhs, rhs);
         this.lhs = lhs;
         this.rhs = rhs;
+        priority = 50;
     }
 
     public String getName() {
