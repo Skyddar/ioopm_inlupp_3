@@ -8,4 +8,8 @@ public class Exp extends Unary {
         super(primary);
         this.primary = primary;
     }
+
+    public String getName() {
+        return "exp";
+    }
 }

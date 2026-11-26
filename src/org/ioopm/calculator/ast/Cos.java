@@ -8,4 +8,8 @@ public class Cos extends Unary {
         super(primary);
         this.primary = primary;
     }
+
+    public String getName() {
+        return "cos";
+    }
 }

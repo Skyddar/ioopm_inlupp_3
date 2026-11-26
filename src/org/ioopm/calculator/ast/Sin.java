@@ -8,4 +8,8 @@ public class Sin extends Unary {
         super(primary);
         this.primary = primary;
     }
+
+    public String getName() {
+        return "sin";
+    }
 }

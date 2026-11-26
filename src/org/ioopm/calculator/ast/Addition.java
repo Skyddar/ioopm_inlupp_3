@@ -10,4 +10,8 @@ public class Addition extends Binary {
         this.lhs = lhs;
         this.rhs = rhs;
     }
+
+    public String getName() {
+        return "+";
+    }
 }

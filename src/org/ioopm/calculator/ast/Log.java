@@ -8,4 +8,8 @@ public class Log extends Unary {
         super(primary);
         this.primary = primary;
     }
+
+    public String getName() {
+        return "log";
+    }
 }
