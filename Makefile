@@ -9,5 +9,7 @@ test:
 
 clean:
 	rm -rf classes
+	rm -f src/*.class
+	rm -f src/org/ioopm/calculator/ast/*.class
 
 .PHONY: all clean run

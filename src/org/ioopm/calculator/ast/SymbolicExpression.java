@@ -1,5 +1,7 @@
 package org.ioopm.calculator.ast;
 
+import javax.management.RuntimeErrorException;
+
 public abstract class SymbolicExpression {
     private String name; 
     private String[] subExpressions;
@@ -38,7 +40,7 @@ public abstract class SymbolicExpression {
     }
 
     public String getName() {
-        throw new RuntimeException("getName() called on expression with no operator");
+        throw new RuntimeException("getName() can only be called on expression with operator");
     }
 
     public int getPriority() {
@@ -46,6 +48,6 @@ public abstract class SymbolicExpression {
     }
 
     public double getValue() {
-        throw new RuntimeException("getValue() tried to get value from something other than a constant");
+        throw new RuntimeException("getValue() can only be called on Constant objects");
     }
 }
