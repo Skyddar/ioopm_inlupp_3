@@ -1,7 +1,6 @@
 package org.ioopm.calculator.ast;
 
 public class Assignment extends Binary {
-    private char ASSIGNMENT = '=';
     private SymbolicExpression lhs = null;
     private SymbolicExpression rhs = null;
     
@@ -10,6 +9,7 @@ public class Assignment extends Binary {
         this.lhs = lhs;
         this.rhs = rhs;
     }
+
 
     public String getName() {
         return "=";

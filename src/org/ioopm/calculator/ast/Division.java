@@ -1,9 +1,8 @@
 package org.ioopm.calculator.ast;
 
 public class Division extends Binary {
-    private char DIVISION = '/';
-    private SymbolicExpression lhs = null;
-    private SymbolicExpression rhs = null;
+    private SymbolicExpression lhs = null; // dividend = täljare   
+    private SymbolicExpression rhs = null; // divisor  = nämnare
 
     public Division(SymbolicExpression lhs, SymbolicExpression rhs) {
         super(lhs, rhs);
@@ -11,6 +10,7 @@ public class Division extends Binary {
         this.rhs = rhs;
     }
 
+    
     public String getName() {
         return "/";
     }
