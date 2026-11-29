@@ -1,6 +1,8 @@
 package org.ioopm.calculator.ast;
 
-import javax.management.RuntimeErrorException;
+//import java.io.StreamCorruptedException;
+
+//import javax.management.RuntimeErrorException;
 
 public abstract class SymbolicExpression {
     private String name; 
@@ -49,5 +51,9 @@ public abstract class SymbolicExpression {
 
     public double getValue() {
         throw new RuntimeException("getValue() can only be called on Constant objects");
+    }
+
+    public SymbolicExpression eval() {
+        return new Constant(3);
     }
 }

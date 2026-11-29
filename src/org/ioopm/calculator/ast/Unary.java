@@ -9,6 +9,6 @@ public abstract class Unary extends SymbolicExpression {
 
     @Override 
     public String toString() {
-        return this.getName() + " " + this.primary;
+        return this.getName()+" "+this.primary;
     }
 }

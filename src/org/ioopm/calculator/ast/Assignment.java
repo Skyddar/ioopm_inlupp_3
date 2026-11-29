@@ -1,17 +1,30 @@
 package org.ioopm.calculator.ast;
 
 public class Assignment extends Binary {
-    private SymbolicExpression lhs = null;
-    private SymbolicExpression rhs = null;
+    //private SymbolicExpression lhs = null;
+    //private SymbolicExpression rhs = null;
     
     public Assignment(SymbolicExpression lhs, SymbolicExpression rhs) {
         super(lhs, rhs);
-        this.lhs = lhs;
-        this.rhs = rhs;
+        //this.lhs = lhs;
+        //this.rhs = rhs;
     }
 
 
     public String getName() {
         return "=";
+    }
+
+    @Override
+    public boolean equals(Object other) {
+        if (other instanceof Assignment) {
+            return this.equals((Assignment) other);
+        } else {
+            return false;
+        }
+    }
+
+    public boolean equals(Addition other) {
+        return this.getLHS().equals(other.getLHS()) && this.getRHS().equals(other.getRHS()); 
     }
 }

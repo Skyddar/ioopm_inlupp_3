@@ -7,7 +7,22 @@ public class Variable extends Atom {
         this.identifier = identifier;
     }
 
+    @Override 
     public String toString() {
         return this.identifier;
+    }
+
+    @Override 
+    public boolean equals(Object other) {
+        if (other instanceof Variable) {
+            return this.equals((Variable) other);
+        } else {
+            return false;
+        }
+    }
+
+    public boolean equals(Variable other) {
+        /// access a private field of other!
+        return this.identifier == other.identifier;
     }
 }

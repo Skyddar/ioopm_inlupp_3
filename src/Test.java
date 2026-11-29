@@ -9,6 +9,15 @@ public class Test {
 		}
 	}
 
+    public static void testEvaluating(SymbolicExpression expected, SymbolicExpression e) {
+        SymbolicExpression r = e.eval();
+        if (r.equals(expected)) {
+            System.out.println("Passed: " + e);
+        } else {
+            System.out.println("Error: expected '" + expected + "' but got '" + e + "'");
+        }
+    }   
+
 	public static void main(String[] args) {
     // @formatter:off
     //-------------------------------------------------------------------------------------
@@ -60,6 +69,21 @@ public class Test {
                                        		new Variable("G"));
         testPrinting("(log 3.0 - 5.0) = G", assign2);
     //-------------------------------------------------------------------------------------
+        System.out.println("=============================== DIVIDER ===============================");
+    //-------------------------------------------------------------------------------------
+        SymbolicExpression a = new Addition(new Constant(5), new Constant(37));
+        SymbolicExpression b = new Constant(42);
+        testEvaluating(b, a);
+    //-------------------------------------------------------------------------------------
+        SymbolicExpression asd = new Variable("null");
+        SymbolicExpression sigh = new Constant(67);
+        SymbolicExpression whatever = new Assignment(sigh, asd);
+        testEvaluating(sigh, whatever);
+    //-------------------------------------------------------------------------------------
+        testEvaluating(new Constant(6), 
+                    new Multiplication(new Constant(2), 
+                                        new Subtraction(new Constant(5), 
+                                                        new Constant(2))));
     // @formatter:on
 	}
 }
