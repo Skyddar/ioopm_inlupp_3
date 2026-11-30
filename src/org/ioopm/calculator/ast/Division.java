@@ -28,9 +28,9 @@ public class Division extends Binary {
         return this.getLHS().equals(other.getLHS()) && this.getRHS().equals(other.getRHS()); 
     }
     @Override
-    public SymbolicExpression eval() {
-        SymbolicExpression leftBinaryArg = this.getLHS().eval();
-        SymbolicExpression rightBinaryArg = this.getRHS().eval();
+    public SymbolicExpression eval(Environment vars) {
+        SymbolicExpression leftBinaryArg = this.getLHS().eval(vars);
+        SymbolicExpression rightBinaryArg = this.getRHS().eval(vars);
         if (leftBinaryArg.isConstant() && rightBinaryArg.isConstant()) {
             return new Constant(leftBinaryArg.getValue() / rightBinaryArg.getValue());
         } else {

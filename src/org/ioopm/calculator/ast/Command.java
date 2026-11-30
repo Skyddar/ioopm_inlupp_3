@@ -4,7 +4,7 @@ public abstract class Command extends SymbolicExpression {
     private String QUIT = "Quit";
     private String VARS = "Vars";    
 
-    public SymbolicExpression eval() {
+    public SymbolicExpression eval(Environment vars) {
         throw new RuntimeException("ERROR: Commands may not be evaluated!");
     }
 }

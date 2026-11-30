@@ -24,8 +24,8 @@ public class Negation extends Unary {
     }
 
     @Override 
-    public SymbolicExpression eval() {
-    SymbolicExpression unaryArg = this.primary.eval();
+    public SymbolicExpression eval(Environment vars) {
+    SymbolicExpression unaryArg = this.primary.eval(vars);
         if (unaryArg.isConstant()) {
             return new Constant(-1 * (unaryArg.getValue()));
         } else {

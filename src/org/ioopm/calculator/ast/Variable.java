@@ -27,7 +27,12 @@ public class Variable extends Atom {
     }
 
     @Override 
-    public SymbolicExpression eval() {
+    public SymbolicExpression eval(Environment vars){
+        Variable identifierAsVariable = new Variable(this.identifier);
+        if (vars.containsKey(identifierAsVariable)) {
+            return vars.get(identifierAsVariable);
+        }
         return new Variable(this.identifier);
+        
     }
 }

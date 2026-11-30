@@ -1,4 +1,7 @@
+import java.util.HashMap;
+
 import org.ioopm.calculator.ast.*;
+import org.ioopm.calculator.ast.SymbolicExpression.Environment;
 
 public class Test {
 	public static void testPrinting(String expected, SymbolicExpression e) {
@@ -9,8 +12,10 @@ public class Test {
 		}
 	}
 
-    public static void testEvaluating(SymbolicExpression expected, SymbolicExpression e) {
-        SymbolicExpression r = e.eval();
+    public static void testEvaluating(/*Environment vars,*/ SymbolicExpression expected, SymbolicExpression e) {
+        Addition randomAddition = new Addition(new Constant(1), new Constant(2));
+        Environment vars = randomAddition.new Environment();
+        SymbolicExpression r = e.eval(vars);
         if (r.equals(expected)) {
             System.out.println("Passed: " + e);
         } else {
@@ -76,9 +81,9 @@ public class Test {
         testEvaluating(b, a);
     //-------------------------------------------------------------------------------------
         SymbolicExpression asd = new Variable("null");
-        SymbolicExpression sigh = new Constant(67);
-        SymbolicExpression whatever = new Assignment(sigh, asd);
-        testEvaluating(sigh, whatever);
+        SymbolicExpression plainConst = new Constant(67);
+        SymbolicExpression assign = new Assignment(plainConst, asd);
+        testEvaluating(plainConst, assign);
     //-------------------------------------------------------------------------------------
         testEvaluating(new Constant(6), 
                        new Multiplication(new Constant(2), 
@@ -94,10 +99,8 @@ public class Test {
         testEvaluating(new Constant(-0.8935409432921488),
                        new Negation(new Sin(new Exp(new Constant(0.1)))));
                        
-
-
     //-------------------------------------------------------------------------------------
-
+        testEvaluating(, );
     
     //-------------------------------------------------------------------------------------    
     // @formatter:on

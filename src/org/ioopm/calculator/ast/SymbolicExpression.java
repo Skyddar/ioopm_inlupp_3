@@ -1,11 +1,13 @@
 package org.ioopm.calculator.ast;
 
+import java.util.HashMap;
+
 //import java.io.StreamCorruptedException;
 
 //import javax.management.RuntimeErrorException;
 
 public abstract class SymbolicExpression {
-    private String name; 
+    private String name;
     private String[] subExpressions;
     protected int priority = 100;
     /// The second argument allows us to pass in 0 or more arguments
@@ -19,8 +21,10 @@ public abstract class SymbolicExpression {
 
     /// Temporary constructor to make compilation possible
     public SymbolicExpression() {
-        
+
     }
+
+    public class Environment extends HashMap<Variable, SymbolicExpression> {}
 
     /// Returns e.g., "Constant(42)" if name is "Constant" and subExpressions is ["42"]
     public String toString(String msg) {
@@ -34,7 +38,7 @@ public abstract class SymbolicExpression {
             }
         }
         sb.append(")");
-        return sb.toString(); 
+        return sb.toString();
     }
 
     public boolean isConstant() {
@@ -53,7 +57,6 @@ public abstract class SymbolicExpression {
         throw new RuntimeException("getValue() can only be called on Constant objects");
     }
 
-    /*final class TriedEvaluatingNonEvaluableException{}*/
-    public abstract SymbolicExpression eval();
+    public abstract SymbolicExpression eval(Environment vars);
 
 }

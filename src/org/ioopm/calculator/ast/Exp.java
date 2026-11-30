@@ -24,8 +24,8 @@ public class Exp extends Unary {
     }
 
     @Override 
-    public SymbolicExpression eval() {
-    SymbolicExpression unaryArg = this.primary.eval();
+    public SymbolicExpression eval(Environment vars) {
+    SymbolicExpression unaryArg = this.primary.eval(vars);
         if (unaryArg.isConstant()) {
             return new Constant(Math.exp(unaryArg.getValue()));
         } else {

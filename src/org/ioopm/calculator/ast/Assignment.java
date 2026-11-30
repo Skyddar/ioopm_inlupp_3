@@ -1,5 +1,5 @@
 package org.ioopm.calculator.ast;
-
+import java.util.HashMap;
 public class Assignment extends Binary {
     // private SymbolicExpression lhs = null;
     // private SymbolicExpression rhs = null;
@@ -29,9 +29,10 @@ public class Assignment extends Binary {
 
     // @formatter:off
     @Override
-    public SymbolicExpression eval() {
-        SymbolicExpression leftBinaryArg = this.getLHS().eval();
-        
+    public SymbolicExpression eval(Environment vars) {
+        SymbolicExpression leftBinaryArg = this.getLHS().eval(vars);
+        Variable rightBinaryArg = (Variable) this.getRHS();
+        vars.put(rightBinaryArg, leftBinaryArg);
         if (leftBinaryArg.isConstant()) {
             return new Constant(leftBinaryArg.getValue());
         } else {
