@@ -81,9 +81,25 @@ public class Test {
         testEvaluating(sigh, whatever);
     //-------------------------------------------------------------------------------------
         testEvaluating(new Constant(6), 
-                    new Multiplication(new Constant(2), 
+                       new Multiplication(new Constant(2), 
                                         new Subtraction(new Constant(5), 
                                                         new Constant(2))));
+    //-------------------------------------------------------------------------------------
+        testEvaluating(new Constant(0.1),
+                       new Assignment(new Division(new Constant(1),
+                                                   new Addition(new Constant(2), 
+                                                                new Constant(8))),
+                                      new Variable("a")));    
+    //-------------------------------------------------------------------------------------
+        testEvaluating(new Constant(-0.8935409432921488),
+                       new Negation(new Sin(new Exp(new Constant(0.1)))));
+                       
+
+
+    //-------------------------------------------------------------------------------------
+
+    
+    //-------------------------------------------------------------------------------------    
     // @formatter:on
 	}
 }

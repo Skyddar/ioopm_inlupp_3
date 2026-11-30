@@ -25,4 +25,9 @@ public class Variable extends Atom {
         /// access a private field of other!
         return this.identifier == other.identifier;
     }
+
+    @Override 
+    public SymbolicExpression eval() {
+        return new Variable(this.identifier);
+    }
 }

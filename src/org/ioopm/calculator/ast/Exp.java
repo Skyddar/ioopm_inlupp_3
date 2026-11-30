@@ -22,4 +22,14 @@ public class Exp extends Unary {
     public boolean equals(Negation other) {
         return this.toString().equals(other.toString());
     }
+
+    @Override 
+    public SymbolicExpression eval() {
+    SymbolicExpression unaryArg = this.primary.eval();
+        if (unaryArg.isConstant()) {
+            return new Constant(Math.exp(unaryArg.getValue()));
+        } else {
+            return new Exp(unaryArg);
+        }
+    }
 }

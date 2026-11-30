@@ -27,4 +27,15 @@ public class Multiplication extends Binary {
     public boolean equals(Addition other) {
         return this.getLHS().equals(other.getLHS()) && this.getRHS().equals(other.getRHS()); 
     }
+    
+    @Override
+    public SymbolicExpression eval() {
+        SymbolicExpression leftBinaryArg = this.getLHS().eval();
+        SymbolicExpression rightBinaryArg = this.getRHS().eval();
+        if (leftBinaryArg.isConstant() && rightBinaryArg.isConstant()) {
+            return new Constant(leftBinaryArg.getValue() * rightBinaryArg.getValue());
+        } else {
+            return new Multiplication(leftBinaryArg, rightBinaryArg);
+        }
+    }
 }

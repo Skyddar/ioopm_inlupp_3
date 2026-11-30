@@ -22,4 +22,14 @@ public class Sin extends Unary {
     public boolean equals(Negation other) {
         return this.toString().equals(other.toString());
     }
+
+    @Override 
+    public SymbolicExpression eval() {
+    SymbolicExpression unaryArg = this.primary.eval();
+        if (unaryArg.isConstant()) {
+            return new Constant(Math.sin(unaryArg.getValue()));
+        } else {
+            return new Sin(unaryArg);
+        }
+    }
 }

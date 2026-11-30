@@ -53,7 +53,7 @@ public abstract class SymbolicExpression {
         throw new RuntimeException("getValue() can only be called on Constant objects");
     }
 
-    public SymbolicExpression eval() {
-        return new Constant(3);
-    }
+    /*final class TriedEvaluatingNonEvaluableException{}*/
+    public abstract SymbolicExpression eval();
+
 }

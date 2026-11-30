@@ -22,4 +22,13 @@ public class Cos extends Unary {
     public boolean equals(Negation other) {
         return this.toString().equals(other.toString());
     }
+    @Override 
+    public SymbolicExpression eval() {
+    SymbolicExpression unaryArg = this.primary.eval();
+        if (unaryArg.isConstant()) {
+            return new Constant(Math.cos(unaryArg.getValue()));
+        } else {
+            return new Cos(unaryArg);
+        }
+    }
 }
