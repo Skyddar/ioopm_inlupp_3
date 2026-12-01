@@ -7,4 +7,10 @@ public abstract class Command extends SymbolicExpression {
     public SymbolicExpression eval(Environment vars) {
         throw new RuntimeException("ERROR: Commands may not be evaluated!");
     }
+
+    @Override 
+    public boolean isCommand() {
+        return true;
+    }
+    
 }

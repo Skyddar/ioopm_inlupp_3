@@ -1,5 +1,10 @@
 package org.ioopm.calculator.ast;
 
-public abstract class Quit extends Command {
-    private String QUIT = "Quit";    
+public class Quit extends Command {
+    private static final Quit theInstance = new Quit();
+    private Quit() {}
+    public static Quit instance() {
+        return theInstance;
+    }
+    /// The rest of the code
 }

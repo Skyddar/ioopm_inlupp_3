@@ -1,5 +1,11 @@
 package org.ioopm.calculator.ast;
 
-public abstract class Vars extends Command {
-    private String VARS = "Vars"; 
+public class Vars extends Command {
+    private static final Vars theInstance = new Vars();
+    private Vars() {}
+    public static Vars instance() {
+        return theInstance;
+    }
+    /// The rest of the code
 }
+
