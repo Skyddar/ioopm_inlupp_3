@@ -1,5 +1,3 @@
-import java.util.HashMap;
-
 import org.ioopm.calculator.ast.*;
 import org.ioopm.calculator.ast.SymbolicExpression.Environment;
 
@@ -17,9 +15,9 @@ public class Test {
         Environment vars = randomAddition.new Environment();
         SymbolicExpression r = e.eval(vars);
         if (r.equals(expected)) {
-            System.out.println("Passed: " + e);
+            System.out.println("Passed: "+e+" and calcualted "+r);
         } else {
-            System.out.println("Error: expected '" + expected + "' but got '" + e + "'");
+            System.out.println("Error: expected '"+expected+"' but got '"+e+"'"+" and calcualted "+r);
         }
     }   
 
@@ -36,7 +34,7 @@ public class Test {
         testPrinting("sin 3.0", sin3);
     //-------------------------------------------------------------------------------------
         Negation neg8 = new Negation(new Constant(8));
-        testPrinting("- 8.0", neg8);
+        testPrinting("-8.0", neg8);
     //-------------------------------------------------------------------------------------
         Multiplication mul0 = new Multiplication(new Addition(new Constant(5),
                                                               new Variable("x")),
@@ -56,7 +54,7 @@ public class Test {
         Subtraction sub1 = new Subtraction(new Subtraction(new Negation(new Constant(3)),
                                                            new Constant(5)),
                                            new Constant(2));
-        testPrinting("- 3.0 - 5.0 - 2.0", sub1);
+        testPrinting("-3.0 - 5.0 - 2.0", sub1);
     //-------------------------------------------------------------------------------------
         Multiplication mult = new Multiplication(new Constant(8),new Variable("y"));
         testPrinting("8.0*y", mult);
@@ -107,7 +105,7 @@ public class Test {
                        new Assignment(new Addition(c1, a1),
                                       new Variable("y")));
     //-------------------------------------------------------------------------------------
-        testEvaluating(new Negation(new Constant(5)), 
+        testEvaluating(/*new Negation*/(new Constant(-5)), 
                        new Assignment(new Negation(new Negation(new Negation(new Constant(5)))),
                                       new Variable("x")));
     //------------------------------------------------------------------------------------- 

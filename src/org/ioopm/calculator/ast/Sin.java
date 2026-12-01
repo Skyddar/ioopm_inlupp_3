@@ -1,6 +1,5 @@
 package org.ioopm.calculator.ast;
 
-import java.util.HashMap;
 
 public class Sin extends Unary {
     

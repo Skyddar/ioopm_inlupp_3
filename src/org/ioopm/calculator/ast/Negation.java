@@ -32,4 +32,9 @@ public class Negation extends Unary {
             return new Negation(unaryArg);
         }
     }
+
+    @Override 
+    public String toString() {
+        return this.getName()+this.primary;
+    }
 }
