@@ -100,9 +100,22 @@ public class Test {
                        new Negation(new Sin(new Exp(new Constant(0.1)))));
                        
     //-------------------------------------------------------------------------------------
-        testEvaluating(, );
-    
-    //-------------------------------------------------------------------------------------    
+        SymbolicExpression c1 = new Constant(3);
+        SymbolicExpression a1 = new Assignment(new Constant(67), new Variable("x"));
+        System.out.println(a1);
+        testEvaluating(new Constant(70), 
+                       new Assignment(new Addition(c1, a1),
+                                      new Variable("y")));
+    //-------------------------------------------------------------------------------------
+        testEvaluating(new Negation(new Constant(5)), 
+                       new Assignment(new Negation(new Negation(new Negation(new Constant(5)))),
+                                      new Variable("x")));
+    //------------------------------------------------------------------------------------- 
+        SymbolicExpression aa = new Variable("a");
+        SymbolicExpression bb = aa;
+        SymbolicExpression cc = new Variable("a");
+        System.out.println("aa = " + aa.hashCode() + "\nbb = " + bb.hashCode() + "\ncc = " + cc.hashCode());
+    //-------------------------------------------------------------------------------------
     // @formatter:on
 	}
 }

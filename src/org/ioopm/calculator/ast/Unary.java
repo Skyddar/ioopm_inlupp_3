@@ -1,7 +1,7 @@
 package org.ioopm.calculator.ast;
 
 public abstract class Unary extends SymbolicExpression {
-    public SymbolicExpression primary = null;
+    public SymbolicExpression primary;
 
     public Unary(SymbolicExpression primary) {
         this.primary = primary;

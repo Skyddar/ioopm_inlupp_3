@@ -10,6 +10,14 @@ public class Assignment extends Binary {
         // this.rhs = rhs;
     }
 
+    public SymbolicExpression getLHS() {
+        return super.getLHS();
+    }
+
+    public SymbolicExpression getRHS() {
+        return super.getRHS();
+    }
+
     public String getName() {
         return "=";
     }
@@ -31,7 +39,7 @@ public class Assignment extends Binary {
     @Override
     public SymbolicExpression eval(Environment vars) {
         SymbolicExpression leftBinaryArg = this.getLHS().eval(vars);
-        Variable rightBinaryArg = (Variable) this.getRHS();
+        Variable rightBinaryArg = (Variable) this.getRHS().eval(vars);
         vars.put(rightBinaryArg, leftBinaryArg);
         if (leftBinaryArg.isConstant()) {
             return new Constant(leftBinaryArg.getValue());
