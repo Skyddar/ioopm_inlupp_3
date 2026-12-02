@@ -1,15 +1,10 @@
 package org.ioopm.calculator.ast;
 
 public class Multiplication extends Binary {
-    //private SymbolicExpression lhs = null;
-    //private SymbolicExpression rhs = null;
-    
+
     public Multiplication(SymbolicExpression lhs, SymbolicExpression rhs) {
         super(lhs, rhs);
-        //this.lhs = lhs;
-        //this.rhs = rhs;
     }
-
     
     public String getName() {
         return "*";
@@ -24,7 +19,7 @@ public class Multiplication extends Binary {
         }
     }
 
-    public boolean equals(Addition other) {
+    public boolean equals(Multiplication other) {
         return this.getLHS().equals(other.getLHS()) && this.getRHS().equals(other.getRHS()); 
     }
     

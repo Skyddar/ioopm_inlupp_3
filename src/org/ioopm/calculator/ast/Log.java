@@ -6,6 +6,7 @@ public class Log extends Unary {
         super(primary);
     }
 
+    @Override
     public String getName() {
         return "log";
     }

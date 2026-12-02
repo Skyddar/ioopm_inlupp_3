@@ -1,16 +1,11 @@
 package org.ioopm.calculator.ast;
 
 public class Division extends Binary {
-    //private SymbolicExpression lhs = null; // dividend = täljare   
-    //private SymbolicExpression rhs = null; // divisor  = nämnare
 
     public Division(SymbolicExpression lhs, SymbolicExpression rhs) {
         super(lhs, rhs);
-        //this.lhs = lhs;
-        //this.rhs = rhs;
     }
-
-    
+  
     public String getName() {
         return "/";
     }
@@ -24,9 +19,10 @@ public class Division extends Binary {
         }
     }
 
-    public boolean equals(Addition other) {
+    public boolean equals(Division other) {
         return this.getLHS().equals(other.getLHS()) && this.getRHS().equals(other.getRHS()); 
     }
+
     @Override
     public SymbolicExpression eval(Environment vars) {
         SymbolicExpression leftBinaryArg = this.getLHS().eval(vars);

@@ -6,7 +6,13 @@ public class Constant extends Atom {
     public Constant(double value) {
         this.value = value;
     }
-
+    
+    @Override
+    public String toString() {
+        return String.valueOf(this.value);
+    }
+    
+    @Override 
     public boolean isConstant() {
         return true;
     }
@@ -15,9 +21,6 @@ public class Constant extends Atom {
         return this.value;
     }
 
-    public String toString() {
-        return String.valueOf(this.value);
-    }
 
     @Override 
     public boolean equals(Object other) {
@@ -29,7 +32,6 @@ public class Constant extends Atom {
     }
     
     public boolean equals(Constant other) {
-        /// access a private field of other!
         return this.value == other.value;
     }
 

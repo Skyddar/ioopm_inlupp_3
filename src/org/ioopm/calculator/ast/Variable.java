@@ -6,11 +6,21 @@ public class Variable extends Atom {
     public Variable(String identifier) {
         this.identifier = identifier;
     }
-
+   
     @Override 
     public String toString() {
         return this.identifier;
     }
+ 
+    @Override
+    public int hashCode() {
+        return this.identifier.hashCode();
+    }
+
+
+
+    
+
 
     @Override 
     public boolean equals(Object other) {
@@ -22,19 +32,14 @@ public class Variable extends Atom {
     }
 
     public boolean equals(Variable other) {
-        /// access a private field of other!
         return this.identifier == other.identifier;
     }
 
     @Override 
-    public SymbolicExpression eval(Environment vars){
+    public SymbolicExpression eval(Environment vars) {
         if (vars.containsKey((Object)this.identifier)) {
             return vars.get((Object)this.identifier);
         }
         return new Variable(this.identifier);
-    }
-
-    public int hashCode() {
-        return this.identifier.hashCode();
     }
 }

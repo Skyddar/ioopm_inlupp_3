@@ -1,21 +1,9 @@
 package org.ioopm.calculator.ast;
 
 public class Assignment extends Binary {
-    // private SymbolicExpression lhs = null;
-    // private SymbolicExpression rhs = null;
-
+   
     public Assignment(SymbolicExpression lhs, SymbolicExpression rhs) {
         super(lhs, rhs);
-        // this.lhs = lhs;
-        // this.rhs = rhs;
-    }
-
-    public SymbolicExpression getLHS() {
-        return super.getLHS();
-    }
-
-    public SymbolicExpression getRHS() {
-        return super.getRHS();
     }
 
     public String getName() {
@@ -31,8 +19,8 @@ public class Assignment extends Binary {
         }
     }
 
-    public boolean equals(Addition other) {
-        return this.getLHS().equals(other.getLHS()) && this.getRHS().equals(other.getRHS());
+    public boolean equals(Assignment other) {
+        return super.getLHS().equals(other.getLHS()) && super.getRHS().equals(other.getRHS());
     }
 
     // @formatter:off

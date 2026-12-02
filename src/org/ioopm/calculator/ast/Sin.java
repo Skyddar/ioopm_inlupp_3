@@ -7,6 +7,7 @@ public class Sin extends Unary {
         super(primary);
     }
 
+    @Override
     public String getName() {
         return "sin";
     }

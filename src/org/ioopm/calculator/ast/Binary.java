@@ -21,7 +21,6 @@ public abstract class Binary extends SymbolicExpression {
         return this.rhs;
     }
 
-
     /**
      * // @formatter:off
      * Method is intented to create a string representation for an expression of the Binary class
@@ -31,7 +30,7 @@ public abstract class Binary extends SymbolicExpression {
      * 
      * @Returns a String-representation of the object that this method is called upon.
      * @Example new Addition(new Constant(5),new Variable("x")) returns (5.0 + x) NOT (5.0+x)
-     * @Example new Multiplication(new Constant(8),new Variable("y")) returns (8.0*x) NOT (8.0 * x)
+     * @Example new Multiplication(new Constant(8),new Variable("y")) returns (8.0*y) NOT (8.0 * y)
      */
     @Override
     public String toString() {

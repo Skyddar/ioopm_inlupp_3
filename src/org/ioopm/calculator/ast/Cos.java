@@ -6,6 +6,7 @@ public class Cos extends Unary {
         super(primary);
     }
 
+    @Override
     public String getName() {
         return "cos";
     }

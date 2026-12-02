@@ -6,6 +6,7 @@ public class Negation extends Unary {
         super(primary);
     }
 
+    @Override
     public String getName() {
         return "-";
     }

@@ -2,10 +2,6 @@ package org.ioopm.calculator.ast;
 
 import java.util.HashMap;
 
-//import java.io.StreamCorruptedException;
-
-//import javax.management.RuntimeErrorException;
-
 public abstract class SymbolicExpression {
     private String name;
     private String[] subExpressions;
