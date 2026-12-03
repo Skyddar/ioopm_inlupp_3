@@ -41,6 +41,10 @@ public abstract class SymbolicExpression {
         return false;
     }
 
+    public boolean isNamedConstant() {
+        return false;
+    }
+
     public String getName() {
         throw new RuntimeException("getName() can only be called on expression with operator");
     }

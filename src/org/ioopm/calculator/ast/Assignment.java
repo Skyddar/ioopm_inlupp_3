@@ -23,12 +23,18 @@ public class Assignment extends Binary {
         return super.getLHS().equals(other.getLHS()) && super.getRHS().equals(other.getRHS());
     }
 
+
     // @formatter:off
+    public class IllegalAssignmentException extends RuntimeException {}
     @Override
     public SymbolicExpression eval(Environment vars) {
         SymbolicExpression leftBinaryArg = this.getLHS().eval(vars);
-        Variable rightBinaryArg = (Variable) this.getRHS().eval(vars);
-        vars.put(rightBinaryArg, leftBinaryArg);
+        SymbolicExpression rightBinaryArg = this.getRHS().eval(vars);
+        if (rightBinaryArg.isNamedConstant()) {
+            throw new IllegalAssignmentException();
+        }
+ 
+        vars.put((Variable) rightBinaryArg, leftBinaryArg);
         if (leftBinaryArg.isConstant()) {
             return new Constant(leftBinaryArg.getValue());
         } else {
