@@ -1,12 +1,12 @@
 package org.ioopm.calculator.parser;
 
 import org.ioopm.calculator.ast.*;
-import org.ioopm.calculator.parser.CalculatorParser.IllegalExpressionException;
-import org.ioopm.calculator.parser.CalculatorParser.SyntaxErrorException;
 
 import java.io.StreamTokenizer;
 import java.io.StringReader;
 import java.io.IOException;
+
+import org.ioopm.calculator.ast.SymbolicExpression.Environment;
 
 import java.util.*;
 
@@ -15,7 +15,8 @@ import java.util.*;
  */   
 public class CalculatorParser {
     private StreamTokenizer st;
-    private SymbolicExpression.Environment vars;
+    private Environment vars;
+    
     private static char MULTIPLY = '*';
     private static char ADDITION = '+';
     private static char SUBTRACTION = '-';
@@ -27,6 +28,11 @@ public class CalculatorParser {
     private static String LOG = "Log";
     private static String EXP = "Exp";
     private static char ASSIGNMENT = '=';
+
+    public CalculatorParser(StreamTokenizer strmtknzr,Environment vrs) {
+        this.st = strmtknzr;
+        this.vars = vrs;
+    }
 
     public class IllegalExpressionException extends RuntimeException{
         public IllegalExpressionException() {
