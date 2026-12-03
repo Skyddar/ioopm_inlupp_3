@@ -166,8 +166,8 @@ public class CalculatorParser {
             throw new IllegalExpressionException("Error: cannot redefine " + this.st.sval);
         }
 
-        if (Constants.namedConstants.containsKey(this.st.sval)) {
-            result = new NamedConstant(st.sval, Constants.namedConstants.get(st.sval));
+        if (Constants.namedConstants.containsKey(((String) this.st.sval))) {
+            result = new Constants(st.sval, Constants.namedConstants.get(st.sval));
         } else {
             result = new Variable(this.st.sval);
         }

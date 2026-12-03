@@ -15,9 +15,8 @@ public abstract class SymbolicExpression {
         }
     }
 
-    /// Temporary constructor to make compilation possible
     public SymbolicExpression() {
-
+        
     }
 
     public class Environment extends HashMap<Variable, SymbolicExpression> {}
